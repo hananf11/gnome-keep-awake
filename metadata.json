@@ -1,0 +1,16 @@
+{
+  "uuid": "keep-awake@hananf11.github.io",
+  "name": "Keep Awake",
+  "description": "A quick-settings toggle that keeps the computer awake by holding a logind sleep inhibitor — a built-in replacement for caffeine-style applets and the Stimulator app.",
+  "shell-version": [
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51"
+  ],
+  "version": 1,
+  "url": "https://github.com/hananf11/gnome-keep-awake",
+  "settings-schema": "org.gnome.shell.extensions.keep-awake"
+}

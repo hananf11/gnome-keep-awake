@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.keep-awake" path="/org/gnome/shell/extensions/keep-awake/">
+    <key name="inhibit-sleep" type="b">
+      <default>false</default>
+      <summary>Keep the system awake</summary>
+      <description>When enabled, hold a logind sleep inhibitor so the computer does not suspend or idle into sleep. Equivalent to what caffeine-style applets and the Stimulator app do, but built into the quick settings menu.</description>
+    </key>
+    <key name="inhibit-on-boot" type="b">
+      <default>false</default>
+      <summary>Keep awake automatically at login</summary>
+      <description>When enabled, the sleep inhibitor is turned on automatically each time you log in, without needing to toggle it.</description>
+    </key>
+  </schema>
+</schemalist>
