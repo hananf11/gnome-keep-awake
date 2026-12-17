@@ -33,23 +33,22 @@ const INHIBIT_MODE = 'delay';
 
 const KeepAwakeToggle = GObject.registerClass(
 class KeepAwakeToggle extends QuickToggle {
-    _init(inhibitor) {
+    _init(settings) {
         super._init({
             title: 'Keep Awake',
             iconName: 'changes-allow-symbolic',
             toggleMode: true,
         });
 
-        /* The toggle's checked state is driven by whether the inhibitor is
-         * actually held, so it stays truthful even if the inhibitor is
-         * dropped externally. */
-        this.bind_property('checked', inhibitor, 'active',
-            GObject.BindingFlags.SYNC_CREATE | GObject.BindingFlags.BIDIRECTIONAL);
+        /* Persist the toggle state to the setting (like the built-in Do Not
+         * Disturb toggle does). The setting change then drives the inhibitor. */
+        settings.bind('inhibit-sleep', this, 'checked',
+            Gio.SettingsBindFlags.DEFAULT);
     }
 });
 
-/* Holds (or releases) the logind sleep inhibitor. The 'active' property is
- * the single source of truth; the toggle binds to it bidirectionally. */
+/* Holds (or releases) the logind sleep inhibitor. Driven by the
+ * 'inhibit-sleep' setting via the Indicator. */
 const SleepInhibitor = GObject.registerClass({
     Properties: {
         'active': GObject.ParamSpec.boolean('active', null, null,
@@ -119,13 +118,13 @@ class Indicator extends SystemIndicator {
         this._indicator = this._addIndicator();
         this._indicator.icon_name = 'changes-allow-symbolic';
 
-        const toggle = new KeepAwakeToggle(this._inhibitor);
+        const toggle = new KeepAwakeToggle(this._settings);
         toggle.bind_property('checked', this._indicator, 'visible',
             GObject.BindingFlags.SYNC_CREATE);
 
         this.quickSettingsItems.push(toggle);
 
-        /* Persist the toggle state. */
+        /* Drive the inhibitor from the setting. */
         this._settings.connectObject(
             'changed::inhibit-sleep',
             () => { this._inhibitor.active = this._settings.get_boolean('inhibit-sleep'); },
