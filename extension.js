@@ -136,6 +136,17 @@ class Indicator extends SystemIndicator {
         if (settings.get_boolean('inhibit-on-boot'))
             this._inhibitor.active = true;
     }
+
+    destroy() {
+        /* SystemIndicator.destroy() does not destroy quickSettingsItems, and
+         * the panel menu keeps them. Without this, every disable() (e.g. on
+         * screen lock) leaves a stale toggle and the next enable() adds
+         * another one. */
+        this._settings?.disconnectObject(this);
+        this.quickSettingsItems.forEach(item => item.destroy());
+        this.quickSettingsItems = [];
+        super.destroy();
+    }
 });
 
 export default class KeepAwakeExtension extends Extension {
